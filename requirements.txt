@@ -1,0 +1,9 @@
+tensorflow==2.21.0
+opencv-python==4.13.0.*
+numpy
+pandas
+scikit-learn
+matplotlib
+seaborn
+Pillow
+scipy
