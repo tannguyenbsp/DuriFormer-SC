@@ -4,6 +4,8 @@
 
 Code for training and evaluating DuriFormer-SC on the multi-organ durian disease dataset (10 classes, 5,452 field images) collected in Vinh Long province, Vietnam.
 
+> The paper is under review. Citation details will be added after publication.
+
 ---
 
 ## 1. Model overview
@@ -44,6 +46,7 @@ Results correspond to a single training run (no fixed training seed), so a new r
 | File | Description |
 |---|---|
 | `DuriFormer-SC.py` | Preprocessing, model, two-phase training, and evaluation (single pass and TTA) |
+| `DuriFormer-SC-SinglePass.py` | Evaluation of a trained model with single-pass inference (no TTA); does not retrain |
 | `Build Start.png`, `Build Result.png` | Screenshots of the training run reported in the paper |
 | `requirements.txt` | Python dependencies |
 
@@ -111,6 +114,36 @@ Outputs:
 Training took about 4.1 h on an Apple M4 (24 GB unified memory); the full run including TTA evaluation took about 295 min.
 
 > **Warning:** running the script again retrains the model and overwrites `DuriFormerSC_final.keras`. Back up the file first if you want to keep it.
+
+**Evaluate a trained model with single-pass inference (no TTA)**
+
+This script loads `DuriFormerSC_final.keras` and predicts each image once, without retraining:
+
+```bash
+python3 DuriFormer-SC-SinglePass.py
+```
+
+Requirements: `DuriFormerSC_final.keras` and `dataset_mendeley/` in the same folder as the script.
+
+Outputs:
+- accuracy and number of misclassified images for Train, Validation, and Test (printed to the console)
+- `results_plots/classification_report_noTTA.txt`
+- `results_plots/confusion_matrix_noTTA.png` and `results_plots/confusion_matrix_normalized_noTTA.png`
+- `results_plots/roc_curve_noTTA.png` and `results_plots/precision_recall_curve_noTTA.png`
+- `results_plots/test_wrong_noTTA.csv`: list of misclassified test images
+- `predictions/{Train,Val,Test}_noTTA.npz`: cached class probabilities
+
+Options at the top of the script:
+- `SETS = ["Test"]` evaluates the test set only (faster).
+- `FORCE_PREDICT = True` ignores the cached `.npz` files and predicts again. The cache is also ignored automatically if the model file is newer than the cache.
+
+To classify a single image, uncomment the last line of the script or call:
+
+```python
+predict("path/to/image.png")
+```
+
+Expected test result: 96.76% accuracy (627/648), macro F1 0.9680.
 
 ## 7. Citation
 
