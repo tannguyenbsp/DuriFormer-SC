@@ -4,7 +4,6 @@
 
 Code for training and evaluating DuriFormer-SC on the multi-organ durian disease dataset (10 classes, 5,452 field images) collected in Vinh Long province, Vietnam.
 
-> The paper is under review. Citation details will be added after publication.
 
 ---
 
