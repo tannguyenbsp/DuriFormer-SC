@@ -47,6 +47,7 @@ Results correspond to a single training run (no fixed training seed), so a new r
 |---|---|
 | `DuriFormer-SC.py` | Preprocessing, model, two-phase training, and evaluation (single pass and TTA) |
 | `DuriFormer-SC-SinglePass.py` | Evaluation of a trained model with single-pass inference (no TTA); does not retrain |
+| `Result_Build_SinglePass.png` | Console output of `DuriFormer-SC-SinglePass.py` for the model reported in the paper: accuracy per subset and classification report on the test set |
 | `Build Start.png`, `Build Result.png` | Screenshots of the training run reported in the paper |
 | `requirements.txt` | Python dependencies |
 
@@ -143,7 +144,15 @@ To classify a single image, uncomment the last line of the script or call:
 predict("path/to/image.png")
 ```
 
-Expected test result: 96.76% accuracy (627/648), macro F1 0.9680.
+Expected output for the model reported in the paper (see `Result_Build_SinglePass.png`):
+
+| Subset | Accuracy (single pass) | Misclassified |
+|---|---|---|
+| Train | 96.41% | 149 / 4,154 |
+| Validation | 96.62% | 22 / 650 |
+| Test | 96.76% | 21 / 648 |
+
+Test set: macro precision 0.9692, macro recall 0.9681, macro F1 0.9680.
 
 ## 7. Citation
 
